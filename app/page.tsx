@@ -1,65 +1,100 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="flex flex-col items-center w-full">
+
+      {/* HERO */}
+      <section className="w-full max-w-6xl px-6 py-24 text-center">
+        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight">
+          Play. Win. Give Back.
+        </h1>
+        <p className="mt-6 text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
+          Track your golf scores, enter monthly prize draws, and support a
+          charity you care about — all in one powerful platform.
+        </p>
+
+        <div className="mt-8 flex justify-center gap-4">
+          {/* Subscribe */}
+          <Link
+            href="/subscribe"
+            className="px-6 py-3 rounded-full bg-black text-white hover:bg-zinc-800 transition"
+          >
+            Subscribe Now
+          </Link>
+
+          {/* Learn More */}
+          <Link
+            href="/how-it-works"
+            className="px-6 py-3 rounded-full border border-zinc-300 hover:bg-zinc-100 transition"
+          >
+            Learn More
+          </Link>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="w-full max-w-6xl px-6 py-16 grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 className="text-xl font-semibold">1. Enter Scores</h3>
+          <p className="text-zinc-600 mt-2">
+            Submit your last 5 golf scores in a simple, intuitive interface.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div>
+          <h3 className="text-xl font-semibold">2. Join Monthly Draws</h3>
+          <p className="text-zinc-600 mt-2">
+            Automatically participate in prize draws based on your scores.
+          </p>
         </div>
-      </main>
+
+        <div>
+          <h3 className="text-xl font-semibold">3. Support Charity</h3>
+          <p className="text-zinc-600 mt-2">
+            A portion of your subscription goes to a charity you choose.
+          </p>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section className="w-full max-w-6xl px-6 py-16 grid md:grid-cols-3 gap-8">
+        <div className="p-6 border rounded-xl">
+          <h3 className="text-lg font-semibold">Score Tracking</h3>
+          <p className="text-zinc-600 mt-2">
+            Maintain your latest 5 scores with automatic updates.
+          </p>
+        </div>
+
+        <div className="p-6 border rounded-xl">
+          <h3 className="text-lg font-semibold">Smart Draw Engine</h3>
+          <p className="text-zinc-600 mt-2">
+            Win rewards through algorithm-based or random draws.
+          </p>
+        </div>
+
+        <div className="p-6 border rounded-xl">
+          <h3 className="text-lg font-semibold">Charity Impact</h3>
+          <p className="text-zinc-600 mt-2">
+            Contribute to meaningful causes with every subscription.
+          </p>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="w-full py-20 text-center bg-black text-white">
+        <h2 className="text-3xl font-semibold">
+          Ready to play and make an impact?
+        </h2>
+
+        <Link
+          href="/auth/signup"
+          className="mt-6 px-6 py-3 rounded-full bg-white text-black font-medium inline-block hover:bg-zinc-200 transition"
+        >
+          Get Started
+        </Link>
+      </section>
+
     </div>
   );
 }
