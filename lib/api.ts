@@ -1,4 +1,4 @@
-export const API_BASE = "http://localhost:5000/api";
+export const API_BASE = "https://dh-backend-production-2b4f.up.railway.app/api";
 
 export async function apiFetch(path: string, options: RequestInit = {}) {
   const token =
